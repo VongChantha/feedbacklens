@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FeedbackLens — Submit Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f5f0e8;
+  --paper: #faf7f2;
+  --paper2: #fff9f4;
+  --ink: #1a1612;
+  --ink-light: #4a4440;
+  --ink-muted: #9a9390;
+  --rust: #c4522a;
+  --rust-light: rgba(196,82,42,0.12);
+  --rust-glow: rgba(196,82,42,0.06);
+  --sage: #4a7c59;
+  --sage-pale: rgba(74,124,89,0.1);
+  --negative: #b83232;
+  --negative-pale: rgba(184,50,50,0.08);
+  --neutral-c: #b07d2a;
+  --neutral-pale: rgba(176,125,42,0.1);
+  --mixed-c: #7a52a8;
+  --mixed-pale: rgba(122,82,168,0.1);
+  --border: #e2d9cc;
+  --shadow: rgba(26,22,18,0.07);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Epilogue', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* Subtle halftone-ish texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(196,82,42,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* Warm vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(196,82,42,0.04) 100%);
+  pointer-events: none;
+}
+
+.page { width: 100%; max-width: 500px; position: relative; z-index: 1; }
+
+/* ── LOGIN ── */
+#loginScreen { animation: fadeUp 0.6s ease both; }
+
+.brand {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px; height: 56px;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  font-size: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand-tagline {
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 40px var(--shadow), 0 1px 0 rgba(255,255,255,0.8) inset;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.field { margin-bottom: 20px; }
+
+label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 13px 16px;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px var(--rust-glow);
+  background: var(--paper2);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rust);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover::after { transform: translateX(0); }
+.btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary:disabled::after { display: none; }
+
+.spinner {
+  width: 15px; height: 15px;
+  border: 2px solid rgba(245,240,232,0.3);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+  position: relative; z-index: 1;
+}
+.loading .spinner { display: block; }
+.loading .btn-label { display: none; }
+
+.error-box {
+  background: rgba(184,50,50,0.06);
+  border: 1px solid rgba(184,50,50,0.2);
+  color: #8b2020;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 14px;
+  display: none;
+}
+.error-box.show { display: block; }
+
+/* ── FEEDBACK SCREEN ── */
+#feedbackScreen { display: none; animation: fadeUp 0.5s ease both; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-dot {
+  width: 7px; height: 7px;
+  background: var(--rust);
+  border-radius: 50%;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 5px 12px 5px 7px;
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--ink-light);
+  font-weight: 500;
+}
+
+.user-initial {
+  width: 20px; height: 20px;
+  background: var(--rust-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--rust);
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 11px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.15s;
+}
+.logout-btn:hover { color: var(--negative); }
+
+/* Feedback card */
+.feedback-card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px var(--shadow), 0 1px 0 rgba(255,255,255,0.8) inset;
+}
+
+.feedback-hero {
+  padding: 32px 36px 24px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.feedback-hero::before {
+  content: '✦';
+  position: absolute;
+  right: 32px; top: 24px;
+  font-size: 48px;
+  color: var(--border);
+  line-height: 1;
+}
+
+.feedback-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feedback-eyebrow::before {
+  content: '';
+  display: block;
+  width: 20px; height: 1px;
+  background: var(--rust);
+}
+
+.feedback-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.feedback-title em { font-style: italic; color: var(--rust); }
+
+.feedback-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.feedback-body { padding: 28px 36px 32px; }
+
+.sample-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.sample-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.sample-pill {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink-light);
+  cursor: pointer;
+  font-family: 'Epilogue', sans-serif;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+
+.sample-pill:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+  background: var(--rust-light);
+}
+
+textarea {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  padding: 16px 18px;
+  border-radius: 12px;
+  resize: none;
+  min-height: 150px;
+  outline: none;
+  line-height: 1.8;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea::placeholder { color: var(--ink-muted); font-style: italic; }
+textarea:focus {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px var(--rust-glow);
+  background: var(--paper2);
+}
+
+.textarea-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* Result panel */
+.result-panel {
+  margin-top: 20px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: none;
+  animation: fadeUp 0.4s ease both;
+}
+.result-panel.show { display: block; }
+
+.result-top {
+  padding: 20px 22px 16px;
+  display: flex; align-items: center; gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.result-icon.positive { background: var(--sage-pale); }
+.result-icon.negative { background: var(--negative-pale); }
+.result-icon.neutral  { background: var(--neutral-pale); }
+.result-icon.mixed    { background: var(--mixed-pale); }
+
+.result-verdict {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.result-verdict.positive { color: var(--sage); }
+.result-verdict.negative { color: var(--negative); }
+.result-verdict.neutral  { color: var(--neutral-c); }
+.result-verdict.mixed    { color: var(--mixed-c); }
+
+.result-desc { font-size: 12px; color: var(--ink-muted); margin-top: 5px; font-weight: 300; }
+
+.result-scores {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.score-block {
+  padding: 16px 22px;
+  border-right: 1px solid var(--border);
+}
+.score-block:last-child { border-right: none; }
+
+.score-name { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); font-weight: 600; margin-bottom: 6px; }
+.score-num  { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+.score-track { height: 4px; background: var(--border); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.score-fill  { height: 100%; border-radius: 2px; width: 0; transition: width 0.9s cubic-bezier(0.16,1,0.3,1); }
+.score-fill.s { background: var(--rust); }
+.score-fill.m { background: #b07d2a; }
+
+.success-note {
+  padding: 12px 22px;
+  background: var(--sage-pale);
+  border-top: 1px solid rgba(74,124,89,0.15);
+  font-size: 12px;
+  color: var(--sage);
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 500;
+}
+
+/* Done state */
+.done-state {
+  text-align: center;
+  padding: 48px 36px;
+  display: none;
+}
+.done-icon { font-size: 44px; margin-bottom: 14px; }
+.done-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+.done-sub   { font-size: 13px; color: var(--ink-muted); font-weight: 300; line-height: 1.7; }
+
+/* Decorative rule */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 36px 0;
+  color: var(--border);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+.rule::before, .rule::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+  .card { padding: 28px 24px; }
+  .feedback-hero { padding: 24px; }
+  .feedback-body { padding: 20px 24px 28px; }
+  .score-block   { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div class="brand-name">FeedbackLens</div>
+      <div class="brand-tagline">Student Portal</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Welcome back</div>
+      <div class="card-sub">Sign in with your student credentials to submit course feedback.</div>
+
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="your username" autocomplete="username"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"
+          onkeydown="if(event.key==='Enter') doLogin()"/>
+      </div>
+
+      <button class="btn-primary" id="loginBtn" onclick="doLogin()">
+        <span class="btn-label">Sign In →</span>
+        <div class="spinner"></div>
+      </button>
+
+      <div class="error-box" id="loginError"></div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div id="feedbackScreen">
+    <div class="topbar">
+      <div class="topbar-logo">
+        <span class="topbar-dot"></span>
+        FeedbackLens
+      </div>
+      <div class="user-row">
+        <div class="user-chip">
+          <div class="user-initial" id="userInitial">?</div>
+          <span id="userLabel">student</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">Sign out</button>
+      </div>
+    </div>
+
+    <div class="feedback-card">
+      <div class="feedback-hero">
+        <div class="feedback-eyebrow">Course Feedback</div>
+        <div class="feedback-title">Share your<br/><em>honest thoughts</em></div>
+        <div class="feedback-desc">Your response is confidential and helps improve the course experience for everyone.</div>
+      </div>
+
+      <div class="feedback-body" id="feedbackForm">
+        <div class="sample-row">
+          <span class="sample-label">Try:</span>
+          <button class="sample-pill" onclick="fill(0)">😊 Positive</button>
+          <button class="sample-pill" onclick="fill(1)">😟 Negative</button>
+          <button class="sample-pill" onclick="fill(2)">🤔 Mixed</button>
+          <button class="sample-pill" onclick="fill(3)">😐 Neutral</button>
+        </div>
+
+        <textarea id="feedbackText" rows="6"
+          placeholder="Write about the lectures, assignments, pacing, teaching style… be as honest as you like."
+          oninput="onType()"></textarea>
+        <div class="textarea-meta">
+          <span id="charCount">0 characters</span>
+          <span>min. 10 characters</span>
+        </div>
+
+        <button class="btn-primary" id="submitBtn" onclick="doSubmit()" style="margin-top:18px">
+          <span class="btn-label">Submit Feedback →</span>
+          <div class="spinner"></div>
+        </button>
+
+        <div class="error-box" id="submitError"></div>
+
+        <!-- Result -->
+        <div class="result-panel" id="resultPanel">
+          <div class="result-top">
+            <div class="result-icon" id="resIcon"></div>
+            <div>
+              <div class="result-verdict" id="resVerdict">—</div>
+              <div class="result-desc" id="resDesc"></div>
+            </div>
+          </div>
+          <div class="result-scores">
+            <div class="score-block">
+              <div class="score-name">Sentiment Score</div>
+              <div class="score-num" id="resScore">—</div>
+              <div class="score-track"><div class="score-fill s" id="sFill"></div></div>
+            </div>
+            <div class="score-block">
+              <div class="score-name">Intensity</div>
+              <div class="score-num" id="resMag">—</div>
+              <div class="score-track"><div class="score-fill m" id="mFill"></div></div>
+            </div>
+          </div>
+          <div class="success-note">✓ Your feedback has been submitted and saved.</div>
+        </div>
+      </div>
+
+      <div class="done-state" id="doneState">
+        <div class="done-icon">✅</div>
+        <div class="done-title">Thank you!</div>
+        <div class="done-sub">Your feedback has been recorded.<br/>You may close this page.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  const API = ''; // Empty = same server (Railway serves both HTML and API)
+
+  const SAMPLES = [
+    "The lectures were incredibly engaging and the professor explained complex topics with real clarity. I genuinely enjoyed the interactive sessions and felt supported throughout.",
+    "I found this course really disappointing. The assignments were vague, feedback was unhelpful, and lectures felt disorganised. I struggled to understand what was expected.",
+    "The content was interesting and I learned a lot, but the workload was overwhelming and deadlines felt unrealistic. Some weeks were great, others really stressful.",
+    "The course covered the standard syllabus topics. Lectures were held on schedule and assignments were graded within the stated timeframe."
+  ];
+
+  let token = null, submitted = false;
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    msg ? (el.textContent = msg, el.classList.add('show')) : el.classList.remove('show');
+  }
+
+  function onType() {
+    document.getElementById('charCount').textContent = document.getElementById('feedbackText').value.length + ' characters';
+  }
+
+  function fill(i) {
+    document.getElementById('feedbackText').value = SAMPLES[i];
+    onType();
+  }
+
+  async function doLogin() {
+    const user = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!user || !pass) return showError('loginError', 'Please enter your username and password.');
+    showError('loginError', '');
+
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true; btn.classList.add('loading');
+
+    try {
+      const res  = await fetch(`${API}/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:user,password:pass}) });
+      const data = await res.json();
+      if (!res.ok) return showError('loginError', data.error || 'Login failed.');
+      if (data.role !== 'student') return showError('loginError', 'This portal is for students only.');
+      token = data.token;
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('feedbackScreen').style.display = 'block';
+      document.getElementById('userLabel').textContent = data.username;
+      document.getElementById('userInitial').textContent = data.username[0].toUpperCase();
+    } catch { showError('loginError', 'Connection error. Please try again.'); }
+    finally { btn.disabled = false; btn.classList.remove('loading'); }
+  }
+
+  async function doSubmit() {
+    if (submitted) return;
+    const text = document.getElementById('feedbackText').value.trim();
+    if (text.length < 10) return showError('submitError', 'Please write at least 10 characters.');
+    showError('submitError', '');
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.classList.add('loading');
+
+    try {
+      const res  = await fetch(`${API}/submit`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`}, body:JSON.stringify({text}) });
+      const data = await res.json();
+      if (!res.ok) return showError('submitError', data.error || 'Submission failed.');
+
+      const cls   = data.sentiment;
+      const emoji = {positive:'😊',negative:'😟',neutral:'😐',mixed:'🤔'}[cls];
+      const desc  = {positive:'Overall positive tone detected.',negative:'Overall negative tone detected.',neutral:'Neutral or informational tone.',mixed:'Mixed emotions detected.'}[cls];
+
+      document.getElementById('resIcon').className    = `result-icon ${cls}`;
+      document.getElementById('resIcon').textContent   = emoji;
+      document.getElementById('resVerdict').className  = `result-verdict ${cls}`;
+      document.getElementById('resVerdict').textContent = cls.toUpperCase();
+      document.getElementById('resDesc').textContent    = desc;
+      document.getElementById('resScore').textContent   = data.score.toFixed(3);
+      document.getElementById('resMag').textContent     = data.magnitude.toFixed(3);
+
+      setTimeout(() => {
+        document.getElementById('sFill').style.width = `${((data.score+1)/2)*100}%`;
+        document.getElementById('mFill').style.width = `${Math.min((data.magnitude/5)*100,100)}%`;
+      }, 80);
+
+      document.getElementById('resultPanel').classList.add('show');
+      btn.style.display = 'none';
+      submitted = true;
+
+      setTimeout(() => {
+        document.getElementById('feedbackForm').style.display = 'none';
+        document.getElementById('doneState').style.display = 'block';
+      }, 4500);
+    } catch { showError('submitError', 'Connection error. Please try again.'); }
+    finally { btn.disabled = false; btn.classList.remove('loading'); }
+  }
+
+  function logout() {
+    token = null; submitted = false;
+    document.getElementById('feedbackScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'block';
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('feedbackText').value = '';
+    document.getElementById('resultPanel').classList.remove('show');
+    document.getElementById('submitBtn').style.display = '';
+    document.getElementById('feedbackForm').style.display = '';
+    document.getElementById('doneState').style.display = 'none';
+  }
+</script>
+</body>
+</html>
