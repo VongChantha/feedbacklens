@@ -26,8 +26,6 @@
   --negative-pale: rgba(184,50,50,0.08);
   --neutral-c: #b07d2a;
   --neutral-pale: rgba(176,125,42,0.1);
-  --mixed-c: #7a52a8;
-  --mixed-pale: rgba(122,82,168,0.1);
   --border: #e2d9cc;
   --border-light: #ede6da;
   --shadow: rgba(26,22,18,0.07);
@@ -53,7 +51,6 @@ body::before {
   z-index: 0;
 }
 
-/* ── LOGIN ── */
 #loginScreen {
   min-height: 100vh;
   display: flex;
@@ -66,472 +63,145 @@ body::before {
 }
 
 .login-wrap { width: 100%; max-width: 420px; }
+.login-brand { text-align: center; margin-bottom: 32px; }
+.login-mark { width: 56px; height: 56px; background: var(--paper); border: 1.5px solid var(--border); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 14px; box-shadow: 0 4px 16px var(--shadow); }
+.login-name { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+.login-role { font-size: 11px; color: var(--ink-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; font-weight: 500; }
 
-.login-brand {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.login-mark {
-  width: 56px; height: 56px;
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px;
-  margin: 0 auto 14px;
-  box-shadow: 0 4px 16px var(--shadow);
-}
-
-.login-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-
-.login-role {
-  font-size: 11px;
-  color: var(--ink-muted);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-top: 4px;
-  font-weight: 500;
-}
-
-.card {
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  border-radius: 20px;
-  padding: 38px;
-  box-shadow: 0 8px 40px var(--shadow), 0 1px 0 rgba(255,255,255,0.8) inset;
-}
-
+.card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 20px; padding: 38px; box-shadow: 0 8px 40px var(--shadow), 0 1px 0 rgba(255,255,255,0.8) inset; }
 .card-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
 .card-sub   { font-size: 13px; color: var(--ink-muted); font-weight: 300; margin-bottom: 28px; line-height: 1.6; }
 
 .field { margin-bottom: 18px; }
+label { display: block; font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; margin-bottom: 8px; }
 
-label {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
+input { width: 100%; background: var(--cream); border: 1.5px solid var(--border); color: var(--ink); font-family: 'Epilogue', sans-serif; font-size: 14px; padding: 13px 16px; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+input:focus { border-color: var(--rust); box-shadow: 0 0 0 3px rgba(196,82,42,0.06); background: var(--paper2); }
 
-input {
-  width: 100%;
-  background: var(--cream);
-  border: 1.5px solid var(--border);
-  color: var(--ink);
-  font-family: 'Epilogue', sans-serif;
-  font-size: 14px;
-  padding: 13px 16px;
-  border-radius: 10px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input:focus {
-  border-color: var(--rust);
-  box-shadow: 0 0 0 3px rgba(196,82,42,0.06);
-  background: var(--paper2);
-}
-
-.btn-primary {
-  width: 100%;
-  padding: 14px;
-  background: var(--ink);
-  color: var(--cream);
-  border: none;
-  border-radius: 10px;
-  font-family: 'Epilogue', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: 6px;
-  position: relative; overflow: hidden;
-}
-
+.btn-primary { width: 100%; padding: 14px; background: var(--ink); color: var(--cream); border: none; border-radius: 10px; font-family: 'Epilogue', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; position: relative; overflow: hidden; }
 .btn-primary::after { content:''; position:absolute; inset:0; background:var(--rust); transform:translateX(-100%); transition:transform 0.3s ease; }
 .btn-primary:hover::after { transform:translateX(0); }
 .btn-primary span, .btn-primary .spinner { position:relative; z-index:1; }
 .btn-primary:disabled { opacity:0.5; cursor:not-allowed; }
 .btn-primary:disabled::after { display:none; }
 
-.spinner {
-  width:14px; height:14px;
-  border:2px solid rgba(245,240,232,0.3); border-top-color:var(--cream);
-  border-radius:50%; animation:spin 0.7s linear infinite; display:none;
-  position:relative; z-index:1;
-}
+.spinner { width:14px; height:14px; border:2px solid rgba(245,240,232,0.3); border-top-color:var(--cream); border-radius:50%; animation:spin 0.7s linear infinite; display:none; position:relative; z-index:1; }
 .loading .spinner { display:block; }
 .loading .btn-label { display:none; }
 
-.error-box {
-  background:rgba(184,50,50,0.06); border:1px solid rgba(184,50,50,0.18);
-  color:#7a1a1a; border-radius:8px; padding:12px 16px;
-  font-size:12px; line-height:1.6; margin-top:14px; display:none;
-}
+.error-box { background:rgba(184,50,50,0.06); border:1px solid rgba(184,50,50,0.18); color:#7a1a1a; border-radius:8px; padding:12px 16px; font-size:12px; line-height:1.6; margin-top:14px; display:none; }
 .error-box.show { display:block; }
 
 /* ── DASHBOARD ── */
 #dashboard { display:none; position:relative; z-index:1; }
 
-/* Sidebar */
-.sidebar {
-  position: fixed;
-  left:0; top:0; bottom:0;
-  width: 230px;
-  background: var(--paper);
-  border-right: 1.5px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 28px 0;
-  z-index: 100;
-  box-shadow: 2px 0 20px var(--shadow);
-}
+.live-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--ink-muted); padding: 5px 12px; background: var(--paper); border: 1px solid var(--border); border-radius: 100px; }
+.live-dot .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); transition: background 0.3s; }
+.live-dot.connected { color: var(--sage); border-color: rgba(74,124,89,0.3); background: var(--sage-pale); }
+.live-dot.connected .dot { background: var(--sage); box-shadow: 0 0 0 3px rgba(74,124,89,0.2); animation: pulse 2s infinite; }
+.live-dot.disconnected { color: var(--negative); border-color: rgba(184,50,50,0.3); background: var(--negative-pale); }
+.live-dot.disconnected .dot { background: var(--negative); }
 
-.sidebar-brand {
-  padding: 0 24px 24px;
-  border-bottom: 1px solid var(--border-light);
-  margin-bottom: 16px;
-}
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(74,124,89,0.2)} 50%{box-shadow:0 0 0 6px rgba(74,124,89,0.05)} }
+@keyframes flash { 0%{background:rgba(74,124,89,0.15)} 100%{background:transparent} }
+.flash-row { animation: flash 1.5s ease forwards; }
 
-.sidebar-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  display: flex; align-items: center; gap: 9px;
-}
-
-.sidebar-dot {
-  width: 8px; height: 8px;
-  background: var(--rust);
-  border-radius: 50%;
-}
-
-.sidebar-sub {
-  font-size: 10px;
-  color: var(--ink-muted);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 5px;
-  padding-left: 17px;
-  font-weight: 500;
-}
-
-.nav-item {
-  padding: 11px 24px;
-  font-size: 13px;
-  color: var(--ink-muted);
-  cursor: pointer;
-  display: flex; align-items: center; gap: 10px;
-  transition: all 0.15s;
-  border-left: 2px solid transparent;
-  font-weight: 500;
-}
-
+.sidebar { position: fixed; left:0; top:0; bottom:0; width: 230px; background: var(--paper); border-right: 1.5px solid var(--border); display: flex; flex-direction: column; padding: 28px 0; z-index: 100; box-shadow: 2px 0 20px var(--shadow); }
+.sidebar-brand { padding: 0 24px 24px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; }
+.sidebar-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 9px; }
+.sidebar-dot { width: 8px; height: 8px; background: var(--rust); border-radius: 50%; }
+.sidebar-sub { font-size: 10px; color: var(--ink-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 5px; padding-left: 17px; font-weight: 500; }
+.nav-item { padding: 11px 24px; font-size: 13px; color: var(--ink-muted); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.15s; border-left: 2px solid transparent; font-weight: 500; }
 .nav-item:hover { color: var(--ink-light); background: var(--cream); }
 .nav-item.active { color: var(--rust); border-left-color: var(--rust); background: var(--rust-pale); }
-
-.sidebar-footer {
-  margin-top: auto;
-  padding: 20px 24px 0;
-  border-top: 1px solid var(--border-light);
-}
-
-.admin-pill {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 12px;
-}
-
-.admin-avatar {
-  width: 30px; height: 30px;
-  background: var(--rust-light);
-  border: 1px solid rgba(196,82,42,0.2);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 700; color: var(--rust);
-}
-
+.sidebar-footer { margin-top: auto; padding: 20px 24px 0; border-top: 1px solid var(--border-light); }
+.admin-pill { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.admin-avatar { width: 30px; height: 30px; background: var(--rust-light); border: 1px solid rgba(196,82,42,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--rust); }
 .admin-name { font-size: 13px; font-weight: 600; }
 .admin-role { font-size: 10px; color: var(--ink-muted); }
-
-.logout-link {
-  font-size: 11px; color: var(--ink-muted);
-  cursor: pointer; background: none; border: none;
-  font-family: 'Epilogue', sans-serif; padding: 0;
-  transition: color 0.15s;
-}
+.logout-link { font-size: 11px; color: var(--ink-muted); cursor: pointer; background: none; border: none; font-family: 'Epilogue', sans-serif; padding: 0; transition: color 0.15s; }
 .logout-link:hover { color: var(--negative); }
 
-/* Main */
-.main {
-  margin-left: 230px;
-  padding: 40px 44px;
-  min-height: 100vh;
-}
-
-.page-header {
-  margin-bottom: 32px;
-  display: flex; align-items: flex-end; justify-content: space-between;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.page-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--rust);
-  font-weight: 600;
-  margin-bottom: 8px;
-  display: flex; align-items: center; gap: 8px;
-}
+.main { margin-left: 230px; padding: 40px 44px; min-height: 100vh; }
+.page-header { margin-bottom: 32px; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.page-header-right { display: flex; align-items: center; gap: 10px; }
+.page-eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rust); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
 .page-eyebrow::before { content:''; display:block; width:16px; height:1px; background:var(--rust); }
-
-.page-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px; font-weight: 900;
-  letter-spacing: -0.02em; line-height: 1.1;
-}
+.page-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
 .page-title em { font-style: italic; color: var(--rust); }
 .page-sub { font-size: 13px; color: var(--ink-muted); font-weight: 300; margin-top: 6px; }
-
-.refresh-btn {
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  color: var(--ink-muted);
-  font-family: 'Epilogue', sans-serif;
-  font-size: 12px; font-weight: 600;1
-  padding: 9px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.15s;
-  display: flex; align-items: center; gap: 6px;
-}
+.refresh-btn { background: var(--paper); border: 1.5px solid var(--border); color: var(--ink-muted); font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 600; padding: 9px 16px; border-radius: 8px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
 .refresh-btn:hover { color: var(--rust); border-color: var(--rust); background: var(--rust-pale); }
 
-/* Stats */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
-.stat-card {
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 0 2px 12px var(--shadow);
-  transition: box-shadow 0.2s, transform 0.2s;
-}
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.stat-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
 .stat-card:hover { box-shadow: 0 6px 24px var(--shadow-md); transform: translateY(-1px); }
-
 .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); font-weight: 600; margin-bottom: 10px; }
-.stat-val   { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+.stat-val { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; transition: all 0.3s; }
 .stat-val.total    { color: var(--ink); }
 .stat-val.positive { color: var(--sage); }
 .stat-val.negative { color: var(--negative); }
 .stat-val.neutral  { color: var(--neutral-c); }
-.stat-val.mixed    { color: var(--mixed-c); }
 .stat-sub { font-size: 11px; color: var(--ink-muted); margin-top: 5px; }
 
-/* Charts */
-.charts-row {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-
-.chart-card {
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 26px;
-  box-shadow: 0 2px 12px var(--shadow);
-}
-
-.chart-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: var(--ink-muted);
-  font-weight: 600;
-  margin-bottom: 20px;
-  display: flex; align-items: center; gap: 10px;
-}
+.charts-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; margin-bottom: 28px; }
+.chart-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 26px; box-shadow: 0 2px 12px var(--shadow); }
+.chart-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.13em; color: var(--ink-muted); font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
 .chart-label::after { content:''; flex:1; height:1px; background:var(--border); }
-
 .chart-wrap { position:relative; height:220px; }
 
-/* Table */
-.table-card {
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 2px 12px var(--shadow);
-  margin-bottom: 28px;
-}
-
-.table-head {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-  background: var(--paper2);
-}
-
+.table-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px var(--shadow); margin-bottom: 28px; }
+.table-head { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--paper2); }
 .table-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); font-weight: 600; }
-
 .filter-bar { display:flex; gap:6px; }
-
-.fpill {
-  font-size: 10px; font-weight: 600;
-  padding: 4px 12px; border-radius: 100px;
-  border: 1px solid var(--border);
-  background: transparent; color: var(--ink-muted);
-  cursor: pointer; font-family: 'Epilogue', sans-serif;
-  text-transform: uppercase; letter-spacing: 0.07em;
-  transition: all 0.15s;
-}
+.fpill { font-size: 10px; font-weight: 600; padding: 4px 12px; border-radius: 100px; border: 1px solid var(--border); background: transparent; color: var(--ink-muted); cursor: pointer; font-family: 'Epilogue', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; transition: all 0.15s; }
 .fpill:hover { color: var(--ink); border-color: var(--ink-muted); }
-.fpill.active         { background: var(--paper3); color: var(--ink); border-color: var(--ink-muted); }
-.fpill.fp.active      { background: var(--sage-pale); color: var(--sage); border-color: rgba(74,124,89,0.3); }
-.fpill.fn.active      { background: var(--negative-pale); color: var(--negative); border-color: rgba(184,50,50,0.25); }
-.fpill.fne.active     { background: var(--neutral-pale); color: var(--neutral-c); border-color: rgba(176,125,42,0.3); }
-.fpill.fm.active      { background: var(--mixed-pale); color: var(--mixed-c); border-color: rgba(122,82,168,0.25); }
+.fpill.active  { background: var(--paper3); color: var(--ink); border-color: var(--ink-muted); }
+.fpill.fp.active  { background: var(--sage-pale); color: var(--sage); border-color: rgba(74,124,89,0.3); }
+.fpill.fn.active  { background: var(--negative-pale); color: var(--negative); border-color: rgba(184,50,50,0.25); }
+.fpill.fne.active { background: var(--neutral-pale); color: var(--neutral-c); border-color: rgba(176,125,42,0.3); }
 
 table { width:100%; border-collapse:collapse; }
-
-thead th {
-  padding: 12px 22px;
-  text-align: left;
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--ink-muted); font-weight: 600;
-  border-bottom: 1px solid var(--border);
-  background: var(--cream);
-}
-
-tbody tr {
-  border-bottom: 1px solid var(--border-light);
-  cursor: pointer;
-  transition: background 0.12s;
-}
+thead th { padding: 12px 22px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); font-weight: 600; border-bottom: 1px solid var(--border); background: var(--cream); }
+tbody tr { border-bottom: 1px solid var(--border-light); cursor: pointer; transition: background 0.12s; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--paper2); }
-
-tbody td {
-  padding: 14px 22px;
-  font-size: 13px;
-  vertical-align: top;
-}
-
+tbody td { padding: 14px 22px; font-size: 13px; vertical-align: top; }
 .td-user { font-weight: 600; font-size: 12px; }
 .td-text { color: var(--ink-light); font-weight: 300; max-width: 320px; }
 .td-clip { overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.6; }
 .td-time { color:var(--ink-muted); font-size:11px; white-space:nowrap; }
 
-.chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px; border-radius: 100px;
-  font-size: 10px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.07em;
-  white-space: nowrap;
-}
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
 .chip.positive { background:var(--sage-pale); color:var(--sage); border:1px solid rgba(74,124,89,0.2); }
 .chip.negative { background:var(--negative-pale); color:var(--negative); border:1px solid rgba(184,50,50,0.2); }
 .chip.neutral  { background:var(--neutral-pale); color:var(--neutral-c); border:1px solid rgba(176,125,42,0.2); }
-.chip.mixed    { background:var(--mixed-pale); color:var(--mixed-c); border:1px solid rgba(122,82,168,0.2); }
-
 .score-val { font-family:'Playfair Display',serif; font-size:14px; font-weight:700; }
 
-/* Expanded detail */
 .row-detail { display:none; background:var(--paper3); border-bottom:1px solid var(--border-light); }
 .row-detail.open { display:table-row; }
-
 .row-detail td { padding:16px 22px; }
-
-.detail-box {
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
-}
-
+.detail-box { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
 .det-label { font-size:10px; text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-muted); font-weight:600; margin-bottom:8px; }
 .det-text  { font-size:13px; font-weight:300; line-height:1.8; color:var(--ink-light); margin-bottom:16px; }
-
 .sentence-tags { display:flex; flex-wrap:wrap; gap:6px; }
-
-.stag {
-  font-size:12px; padding:6px 14px; border-radius:8px;
-  font-weight:300; line-height:1.5; max-width:280px;
-  border:1px solid transparent;
-}
+.stag { font-size:12px; padding:6px 14px; border-radius:8px; font-weight:300; line-height:1.5; max-width:280px; border:1px solid transparent; }
 .stag.positive { background:var(--sage-pale); border-color:rgba(74,124,89,0.15); color:#2d5a3a; }
 .stag.negative { background:var(--negative-pale); border-color:rgba(184,50,50,0.15); color:#8b2020; }
 .stag.neutral  { background:var(--neutral-pale); border-color:rgba(176,125,42,0.15); color:#7a5010; }
-.stag.mixed    { background:var(--mixed-pale); border-color:rgba(122,82,168,0.15); color:#5a3282; }
 
-/* Empty */
 .empty-table { padding:60px; text-align:center; color:var(--ink-muted); font-size:13px; font-weight:300; }
-
-/* Loading */
 .loading-state { text-align:center; padding:80px 40px; color:var(--ink-muted); }
-.big-spin {
-  width:32px; height:32px;
-  border:2px solid var(--border); border-top-color:var(--rust);
-  border-radius:50%; animation:spin 0.8s linear infinite;
-  margin:0 auto 16px;
-}
+.big-spin { width:32px; height:32px; border:2px solid var(--border); border-top-color:var(--rust); border-radius:50%; animation:spin 0.8s linear infinite; margin:0 auto 16px; }
 
-/* Create user */
-.create-card {
-  background: var(--paper);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 32px;
-  box-shadow: 0 2px 12px var(--shadow);
-}
-
+.create-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 32px; box-shadow: 0 2px 12px var(--shadow); }
 .create-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:6px; }
 .create-sub   { font-size:13px; color:var(--ink-muted); font-weight:300; margin-bottom:28px; line-height:1.6; }
-
-.create-row { display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:end; }
-
-.btn-create {
-  padding:13px 20px;
-  background:var(--rust);
-  color:var(--cream);
-  border:none;
-  border-radius:10px;
-  font-family:'Epilogue',sans-serif;
-  font-size:13px; font-weight:600;
-  cursor:pointer;
-  transition:all 0.2s;
-  white-space:nowrap;
-  display:flex; align-items:center; gap:6px;
-}
+.create-row   { display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:end; }
+.btn-create { padding:13px 20px; background:var(--rust); color:var(--cream); border:none; border-radius:10px; font-family:'Epilogue',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; display:flex; align-items:center; gap:6px; }
 .btn-create:hover { background:#a84020; }
 .btn-create:disabled { opacity:0.5; cursor:not-allowed; }
-
-.success-box {
-  background:var(--sage-pale); border:1px solid rgba(74,124,89,0.2);
-  color:var(--sage); border-radius:8px; padding:12px 16px;
-  font-size:12px; margin-top:14px; display:none;
-}
+.success-box { background:var(--sage-pale); border:1px solid rgba(74,124,89,0.2); color:var(--sage); border-radius:8px; padding:12px 16px; font-size:12px; margin-top:14px; display:none; }
 .success-box.show { display:block; }
 
 @keyframes fadeUp { from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)} }
@@ -540,7 +210,7 @@ tbody td {
 @media(max-width:900px){
   .sidebar{display:none}
   .main{margin-left:0;padding:24px}
-  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
   .charts-row{grid-template-columns:1fr}
   .create-row{grid-template-columns:1fr}
 }
@@ -561,7 +231,7 @@ tbody td {
       <div class="card-sub">Enter your administrator credentials to access the dashboard.</div>
       <div class="field">
         <label>Username</label>
-        <input type="text" id="loginUser" placeholder="Username" autocomplete="username"/>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username"/>
       </div>
       <div class="field">
         <label>Password</label>
@@ -579,7 +249,6 @@ tbody td {
 
 <!-- DASHBOARD -->
 <div id="dashboard">
-
   <nav class="sidebar">
     <div class="sidebar-brand">
       <div class="sidebar-logo"><span class="sidebar-dot"></span>FeedbackLens</div>
@@ -592,8 +261,8 @@ tbody td {
       <div class="admin-pill">
         <div class="admin-avatar" id="adminInitial">A</div>
         <div>
-          <div class="admin-name" id="adminName">xd</div>
-          <div class="admin-role">Definitely Admin</div>
+          <div class="admin-name" id="adminName">Admin</div>
+          <div class="admin-role">Administrator</div>
         </div>
       </div>
       <button class="logout-link" onclick="logout()">← Sign out</button>
@@ -601,8 +270,6 @@ tbody td {
   </nav>
 
   <div class="main">
-
-    <!-- Overview -->
     <div id="sectionOverview">
       <div class="page-header">
         <div>
@@ -610,14 +277,16 @@ tbody td {
           <div class="page-title">Sentiment <em>Overview</em></div>
           <div class="page-sub">Real-time analysis of all student feedback submissions</div>
         </div>
-        <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+        <div class="page-header-right">
+          <div class="live-dot" id="liveDot"><span class="dot"></span><span id="liveLabel">Connecting…</span></div>
+          <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+        </div>
       </div>
       <div id="overviewContent">
         <div class="loading-state"><div class="big-spin"></div>Loading dashboard…</div>
       </div>
     </div>
 
-    <!-- Submissions -->
     <div id="sectionSubmissions" style="display:none">
       <div class="page-header">
         <div>
@@ -625,14 +294,15 @@ tbody td {
           <div class="page-title">All <em>Submissions</em></div>
           <div class="page-sub">Click any row to expand the full breakdown</div>
         </div>
-        <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+        <div class="page-header-right">
+          <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+        </div>
       </div>
       <div id="submissionsContent">
         <div class="loading-state"><div class="big-spin"></div>Loading…</div>
       </div>
     </div>
 
-    <!-- Create user -->
     <div id="sectionUsers" style="display:none">
       <div class="page-header">
         <div>
@@ -651,7 +321,7 @@ tbody td {
           </div>
           <div class="field" style="margin:0">
             <label>Password</label>
-            <input type="password" id="newPass" placeholder="min. 6 characters"/>
+            <input type="password" id="newPass" placeholder="min. 8 chars, 1 uppercase, 1 number"/>
           </div>
           <button class="btn-create" id="createBtn" onclick="createUser()">
             <span class="btn-label">+ Create</span>
@@ -662,18 +332,29 @@ tbody td {
         <div class="success-box" id="createSuccess"></div>
       </div>
     </div>
-
   </div>
 </div>
 
 <script>
-  const API = ''; // Empty = same server (Railway serves both HTML and API)
+  const API = '';
 
-  let token = null, adminUser = null, allData = null;
+  let token      = null;
+  let adminUser  = null;
+  let allData    = null;
+  let lastUpdate = 0;          // timestamp of last state update — prevents stale overwrites
   let activeFilter = 'all';
-  let donutChart = null, trendChart = null;
+  let donutChart = null;
+  let trendChart = null;
 
-  // Escape HTML to prevent XSS — always use when rendering user data
+  // WebSocket state
+  let ws            = null;
+  let wsRetryCount  = 0;
+  let wsRetryTimer  = null;
+  let wsAuthenticated = false;
+  const WS_MAX_RETRIES   = 5;
+  const WS_BASE_DELAY_MS = 1000;
+
+  // ── HELPERS ──
   function esc(str) {
     const d = document.createElement('div');
     d.textContent = String(str);
@@ -685,6 +366,33 @@ tbody td {
     msg ? (el.textContent = msg, el.classList.add('show')) : el.classList.remove('show');
   }
 
+  function var_color(name) {
+    return { paper:'#faf7f2', ink:'#1a1612', 'ink-muted':'#9a9390', border:'#e2d9cc' }[name] || '#000';
+  }
+
+  // Restore session from sessionStorage on load
+  function restoreSession() {
+    const saved = sessionStorage.getItem('fl_token');
+    const savedUser = sessionStorage.getItem('fl_user');
+    if (saved && savedUser) {
+      token = saved;
+      adminUser = savedUser;
+      return true;
+    }
+    return false;
+  }
+
+  function saveSession(t, u) {
+    sessionStorage.setItem('fl_token', t);
+    sessionStorage.setItem('fl_user', u);
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem('fl_token');
+    sessionStorage.removeItem('fl_user');
+  }
+
+  // ── AUTH ──
   async function doLogin() {
     const user = document.getElementById('loginUser').value.trim();
     const pass = document.getElementById('loginPass').value;
@@ -695,30 +403,212 @@ tbody td {
     btn.disabled = true; btn.classList.add('loading');
 
     try {
-      const res  = await fetch(`${API}/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:user,password:pass}) });
+      const res  = await fetch(`${API}/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:user, password:pass}) });
       const data = await res.json();
-      if (!res.ok) return showError('loginError', data.error || 'Login failed.');
+      if (!res.ok) return showError('loginError', data.detail || data.error || 'Login failed.');
       if (data.role !== 'admin') return showError('loginError', 'Admin access only.');
-      token = data.token; adminUser = data.username;
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
-      document.getElementById('adminName').textContent = adminUser;
-      document.getElementById('adminInitial').textContent = adminUser[0].toUpperCase();
-      loadData();
+
+      token     = data.token;
+      adminUser = data.username;
+      saveSession(token, adminUser);
+      showDashboard();
     } catch { showError('loginError', 'Connection error.'); }
     finally { btn.disabled = false; btn.classList.remove('loading'); }
   }
 
+  function showDashboard() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashboard').style.display   = 'block';
+    document.getElementById('adminName').textContent     = adminUser;
+    document.getElementById('adminInitial').textContent  = adminUser[0].toUpperCase();
+    loadData();
+    connectWebSocket();
+  }
+
   function logout() {
-    token = null; adminUser = null; allData = null;
-    document.getElementById('dashboard').style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'flex';
+    disconnectWebSocket();
+    clearSession();
+    token = null; adminUser = null; allData = null; lastUpdate = 0;
+    document.getElementById('dashboard').style.display    = 'none';
+    document.getElementById('loginScreen').style.display  = 'flex';
     document.getElementById('loginUser').value = '';
     document.getElementById('loginPass').value = '';
     if (donutChart) { donutChart.destroy(); donutChart = null; }
     if (trendChart) { trendChart.destroy(); trendChart = null; }
   }
 
+  // ── WEBSOCKET ──
+  function connectWebSocket() {
+    if (wsRetryCount >= WS_MAX_RETRIES) {
+      setLiveStatus(false, 'Failed');
+      return;
+    }
+
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    ws = new WebSocket(`${proto}://${location.host}/ws`);
+    wsAuthenticated = false;
+
+    ws.onopen = () => {
+      // Send token in first message — NOT in URL
+      ws.send(JSON.stringify({ type: 'auth', token }));
+    };
+
+    ws.onmessage = (event) => {
+      if (event.data === 'pong') return;
+      try {
+        const data = JSON.parse(event.data);
+        if (data.type === 'auth_ok') {
+          wsAuthenticated = true;
+          wsRetryCount = 0;
+          setLiveStatus(true);
+          // Start keepalive ping
+          if (ws._pingInterval) clearInterval(ws._pingInterval);
+          ws._pingInterval = setInterval(() => {
+            if (ws && ws.readyState === WebSocket.OPEN) ws.send('ping');
+          }, 30000);
+        } else if (data.type === 'new_submission') {
+          handleNewSubmission(data);
+        }
+      } catch {}
+    };
+
+    ws.onclose = () => {
+      if (ws._pingInterval) clearInterval(ws._pingInterval);
+      setLiveStatus(false);
+      if (!token) return; // logged out — don't retry
+      wsRetryCount++;
+      if (wsRetryCount >= WS_MAX_RETRIES) {
+        setLiveStatus(false, 'Failed — refresh page');
+        return;
+      }
+      // Exponential backoff: 1s, 2s, 4s, 8s, 16s
+      const delay = WS_BASE_DELAY_MS * Math.pow(2, wsRetryCount - 1);
+      setLiveStatus(false, `Reconnecting in ${Math.round(delay/1000)}s…`);
+      wsRetryTimer = setTimeout(connectWebSocket, delay);
+    };
+
+    ws.onerror = () => setLiveStatus(false);
+  }
+
+  function disconnectWebSocket() {
+    clearTimeout(wsRetryTimer);
+    wsRetryCount = WS_MAX_RETRIES; // prevent reconnect
+    if (ws) {
+      if (ws._pingInterval) clearInterval(ws._pingInterval);
+      ws.onclose = null;
+      ws.close();
+      ws = null;
+    }
+    setLiveStatus(false);
+  }
+
+  function setLiveStatus(connected, label) {
+    const dot   = document.getElementById('liveDot');
+    const lbl   = document.getElementById('liveLabel');
+    if (!dot || !lbl) return;
+    dot.className   = `live-dot ${connected ? 'connected' : 'disconnected'}`;
+    lbl.textContent = label || (connected ? 'Live' : 'Disconnected');
+  }
+
+  // ── REAL-TIME UPDATE ──
+  function handleNewSubmission(data) {
+    if (!allData) return;
+
+    const now = Date.now();
+    // Ignore if this update is older than our last full data fetch
+    const dataTime = new Date(data.submittedAt).getTime();
+    if (dataTime < lastUpdate) return;
+
+    // Update local state
+    allData.submissions.unshift(data);
+    allData.total++;
+    if (allData.counts[data.sentiment] !== undefined) {
+      allData.counts[data.sentiment]++;
+    }
+    const total = allData.submissions.length;
+    allData.avgScore = total
+      ? (allData.submissions.reduce((a, s) => a + s.score, 0) / total).toFixed(3)
+      : 0;
+
+    // Update stat counters
+    updateStatNumbers();
+
+    // Update donut chart incrementally
+    if (donutChart) {
+      donutChart.data.datasets[0].data = [
+        allData.counts.positive,
+        allData.counts.negative,
+        allData.counts.neutral,
+      ];
+      donutChart.update('active');
+    }
+
+    // Append to trend chart incrementally
+    if (trendChart) {
+      const idx = trendChart.data.labels.length + 1;
+      trendChart.data.labels.push(`#${idx}`);
+      trendChart.data.datasets[0].data.push(data.score.toFixed(3));
+      trendChart.data.datasets[0].pointBackgroundColor.push(
+        data.score >= 0.25 ? '#4a7c59' : data.score <= -0.25 ? '#b83232' : '#b07d2a'
+      );
+      trendChart.update('active');
+    }
+
+    // Prepend row to table with flash
+    const tbody = document.querySelector('#submissionsContent tbody');
+    if (tbody) {
+      const emoji = {positive:'😊', negative:'😟', neutral:'😐'};
+      const scoreColor = data.score >= 0.25 ? 'var(--sage)' : data.score <= -0.25 ? 'var(--negative)' : 'var(--neutral-c)';
+      const uid = `ws-${data.id}`;
+
+      const tr = document.createElement('tr');
+      tr.className = 'flash-row';
+      tr.onclick = () => toggleRow(`det-${uid}`);
+      tr.innerHTML = `
+        <td class="td-user">${esc(data.username)}</td>
+        <td class="td-text"><div class="td-clip">${esc(data.text)}</div></td>
+        <td><div class="chip ${esc(data.sentiment)}">${emoji[data.sentiment]||''} ${esc(data.sentiment)}</div></td>
+        <td><span class="score-val" style="color:${scoreColor}">${data.score>=0?'+':''}${data.score.toFixed(3)}</span></td>
+        <td class="td-time">${new Date(data.submittedAt).toLocaleString()}</td>
+      `;
+      tbody.insertBefore(tr, tbody.firstChild);
+
+      const detailTr = document.createElement('tr');
+      detailTr.className = 'row-detail';
+      detailTr.id = `det-${uid}`;
+      detailTr.innerHTML = `
+        <td colspan="5">
+          <div class="detail-box">
+            <div class="det-label">Full Feedback</div>
+            <div class="det-text">${esc(data.text)}</div>
+            ${data.sentences && data.sentences.length ? `
+              <div class="det-label">Sentence Breakdown</div>
+              <div class="sentence-tags">
+                ${data.sentences.map(sen => {
+                  const sc = sen.score >= 0.25 ? 'positive' : sen.score <= -0.25 ? 'negative' : 'neutral';
+                  return `<div class="stag ${sc}">${esc(sen.text)} <strong>${sen.score>=0?'+':''}${sen.score.toFixed(2)}</strong></div>`;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </td>
+      `;
+      tbody.insertBefore(detailTr, tr.nextSibling);
+    }
+  }
+
+  function updateStatNumbers() {
+    if (!allData) return;
+    const { counts, avgScore, total } = allData;
+    const el = id => document.getElementById(id);
+    if (el('statTotal'))    el('statTotal').textContent    = total;
+    if (el('statPositive')) el('statPositive').textContent = counts.positive;
+    if (el('statNegative')) el('statNegative').textContent = counts.negative;
+    if (el('statNeutral'))  el('statNeutral').textContent  = counts.neutral;
+    if (el('statAvg'))      el('statAvg').textContent      = avgScore;
+  }
+
+  // ── LOAD DATA ──
   function showSection(name) {
     ['overview','submissions','users'].forEach(s => {
       document.getElementById(`section${s[0].toUpperCase()+s.slice(1)}`).style.display = s===name?'block':'none';
@@ -731,11 +621,20 @@ tbody td {
   async function loadData() {
     try {
       const res = await fetch(`${API}/dashboard`, { headers:{'Authorization':`Bearer ${token}`} });
-      allData = await res.json();
+      if (res.status === 401) { logout(); return; }
+      const data = await res.json();
+
+      // Only accept if newer than last WS update (prevents stale fetch overwriting newer WS state)
+      const fetchTime = Date.now();
+      if (fetchTime < lastUpdate) return;
+      lastUpdate = fetchTime;
+
+      allData = data;
       renderOverview();
       renderSubmissions();
     } catch {
-      document.getElementById('overviewContent').innerHTML = '<div class="loading-state" style="color:#8b2020">Failed to load data. Check your connection.</div>';
+      document.getElementById('overviewContent').innerHTML =
+        '<div class="loading-state" style="color:#8b2020">Failed to load data. Check your connection.</div>';
     }
   }
 
@@ -745,11 +644,10 @@ tbody td {
 
     document.getElementById('overviewContent').innerHTML = `
       <div class="stats-row">
-        <div class="stat-card"><div class="stat-label">Total</div><div class="stat-val total">${total}</div><div class="stat-sub">submissions</div></div>
-        <div class="stat-card"><div class="stat-label">Positive</div><div class="stat-val positive">${counts.positive}</div><div class="stat-sub">${pct(counts.positive)}% of total</div></div>
-        <div class="stat-card"><div class="stat-label">Negative</div><div class="stat-val negative">${counts.negative}</div><div class="stat-sub">${pct(counts.negative)}% of total</div></div>
-        <div class="stat-card"><div class="stat-label">Neutral</div><div class="stat-val neutral">${counts.neutral}</div><div class="stat-sub">${pct(counts.neutral)}% of total</div></div>
-        <div class="stat-card"><div class="stat-label">Avg Score</div><div class="stat-val" style="color:var(--rust);font-size:28px">${avgScore}</div><div class="stat-sub">–1 to +1</div></div>
+        <div class="stat-card"><div class="stat-label">Total</div><div class="stat-val total" id="statTotal">${total}</div><div class="stat-sub">submissions</div></div>
+        <div class="stat-card"><div class="stat-label">Positive</div><div class="stat-val positive" id="statPositive">${counts.positive}</div><div class="stat-sub">${pct(counts.positive)}% of total</div></div>
+        <div class="stat-card"><div class="stat-label">Negative</div><div class="stat-val negative" id="statNegative">${counts.negative}</div><div class="stat-sub">${pct(counts.negative)}% of total</div></div>
+        <div class="stat-card"><div class="stat-label">Neutral</div><div class="stat-val neutral" id="statNeutral">${counts.neutral}</div><div class="stat-sub">${pct(counts.neutral)}% of total</div></div>
       </div>
       <div class="charts-row">
         <div class="chart-card">
@@ -761,6 +659,11 @@ tbody td {
           <div class="chart-wrap"><canvas id="trendCanvas"></canvas></div>
         </div>
       </div>
+      <div class="stat-card" style="margin-bottom:28px;display:inline-block;padding:16px 24px">
+        <div class="stat-label">Average Score</div>
+        <div class="stat-val" style="color:var(--rust);font-size:28px" id="statAvg">${avgScore}</div>
+        <div class="stat-sub">–1 to +1</div>
+      </div>
     `;
     renderDonut(counts, total);
     renderTrend(allData.submissions);
@@ -771,11 +674,11 @@ tbody td {
     donutChart = new Chart(document.getElementById('donutCanvas').getContext('2d'), {
       type: 'doughnut',
       data: {
-        labels: ['Positive','Negative','Neutral','Mixed'],
+        labels: ['Positive','Negative','Neutral'],
         datasets:[{
-          data: [counts.positive, counts.negative, counts.neutral, counts.mixed],
-          backgroundColor: ['rgba(74,124,89,0.75)','rgba(184,50,50,0.75)','rgba(176,125,42,0.75)','rgba(122,82,168,0.75)'],
-          borderColor: ['#4a7c59','#b83232','#b07d2a','#7a52a8'],
+          data: [counts.positive, counts.negative, counts.neutral],
+          backgroundColor: ['rgba(74,124,89,0.75)','rgba(184,50,50,0.75)','rgba(176,125,42,0.75)'],
+          borderColor: ['#4a7c59','#b83232','#b07d2a'],
           borderWidth: 1.5,
           hoverOffset: 6,
         }]
@@ -795,19 +698,17 @@ tbody td {
   function renderTrend(submissions) {
     if (trendChart) trendChart.destroy();
     const sorted = [...submissions].sort((a,b)=>new Date(a.submittedAt)-new Date(b.submittedAt));
-    const labels = sorted.map((_,i)=>`#${i+1}`);
-    const scores = sorted.map(s=>s.score.toFixed(3));
-
     trendChart = new Chart(document.getElementById('trendCanvas').getContext('2d'), {
       type:'line',
       data:{
-        labels,
+        labels: sorted.map((_,i)=>`#${i+1}`),
         datasets:[{
-          label:'Sentiment Score', data:scores,
+          label:'Sentiment Score',
+          data: sorted.map(s=>s.score.toFixed(3)),
           borderColor:'#c4522a',
           backgroundColor:'rgba(196,82,42,0.07)',
           borderWidth:2,
-          pointBackgroundColor: scores.map(s=>s>=0.25?'#4a7c59':s<=-0.25?'#b83232':'#b07d2a'),
+          pointBackgroundColor: sorted.map(s=>s.score>=0.25?'#4a7c59':s.score<=-0.25?'#b83232':'#b07d2a'),
           pointRadius:4, pointHoverRadius:6, tension:0.35, fill:true,
         }]
       },
@@ -817,33 +718,24 @@ tbody td {
           x:{ grid:{color:'#e2d9cc'}, ticks:{color:'#9a9390',font:{size:11}} },
           y:{ min:-1, max:1, grid:{color:'#e2d9cc'}, ticks:{color:'#9a9390',font:{size:11}} }
         },
-        plugins:{
-          legend:{display:false},
-          tooltip:{ backgroundColor:'#faf7f2', titleColor:'#1a1612', bodyColor:'#9a9390', borderColor:'#e2d9cc', borderWidth:1 }
-        }
+        plugins:{ legend:{display:false}, tooltip:{ backgroundColor:'#faf7f2', titleColor:'#1a1612', bodyColor:'#9a9390', borderColor:'#e2d9cc', borderWidth:1 } }
       }
     });
-  }
-
-  // Tiny helper to read CSS vars for Chart.js (approximate values)
-  function var_color(name) {
-    const map = { paper:'#faf7f2', ink:'#1a1612', 'ink-muted':'#9a9390', border:'#e2d9cc' };
-    return map[name] || '#000';
   }
 
   function renderSubmissions(filter = activeFilter) {
     activeFilter = filter;
     const { submissions } = allData;
     const filtered = filter==='all' ? submissions : submissions.filter(s=>s.sentiment===filter);
-    const emoji = {positive:'😊',negative:'😟',neutral:'😐',mixed:'🤔'};
+    const emoji = {positive:'😊', negative:'😟', neutral:'😐'};
 
     document.getElementById('submissionsContent').innerHTML = `
       <div class="table-card">
         <div class="table-head">
           <div class="table-title">Submissions (${filtered.length})</div>
           <div class="filter-bar">
-            ${['all','positive','negative','neutral','mixed'].map(f=>`
-              <button class="fpill ${f==='positive'?'fp':f==='negative'?'fn':f==='neutral'?'fne':f==='mixed'?'fm':''} ${f===activeFilter?'active':''}"
+            ${['all','positive','negative','neutral'].map(f=>`
+              <button class="fpill ${f==='positive'?'fp':f==='negative'?'fn':f==='neutral'?'fne':''} ${f===activeFilter?'active':''}"
                 onclick="renderSubmissions('${f}')">
                 ${f==='all'?'All':f.charAt(0).toUpperCase()+f.slice(1)}
               </button>
@@ -852,15 +744,13 @@ tbody td {
         </div>
         ${filtered.length===0 ? `<div class="empty-table">No ${filter==='all'?'':filter+' '}submissions yet.</div>` : `
         <table>
-          <thead><tr>
-            <th>Student</th><th>Feedback</th><th>Sentiment</th><th>Score</th><th>Submitted</th>
-          </tr></thead>
+          <thead><tr><th>Student</th><th>Feedback</th><th>Sentiment</th><th>Score</th><th>Submitted</th></tr></thead>
           <tbody>
             ${filtered.map((s,i)=>`
               <tr onclick="toggleRow('det-${i}')">
                 <td class="td-user">${esc(s.username)}</td>
                 <td class="td-text"><div class="td-clip">${esc(s.text)}</div></td>
-                <td><div class="chip ${esc(s.sentiment)}">${emoji[s.sentiment] || ''} ${esc(s.sentiment)}</div></td>
+                <td><div class="chip ${esc(s.sentiment)}">${emoji[s.sentiment]||''} ${esc(s.sentiment)}</div></td>
                 <td><span class="score-val" style="color:${s.score>=0.25?'var(--sage)':s.score<=-0.25?'var(--negative)':'var(--neutral-c)'}">${s.score>=0?'+':''}${s.score.toFixed(3)}</span></td>
                 <td class="td-time">${new Date(s.submittedAt).toLocaleString()}</td>
               </tr>
@@ -900,7 +790,6 @@ tbody td {
     document.getElementById('createSuccess').classList.remove('show');
 
     if (!user||!pass) return showError('createError','Both fields are required.');
-    if (pass.length<6) return showError('createError','Password must be at least 6 characters.');
 
     const btn = document.getElementById('createBtn');
     btn.disabled=true; btn.classList.add('loading');
@@ -908,15 +797,22 @@ tbody td {
     try {
       const res  = await fetch(`${API}/admin/create-user`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`}, body:JSON.stringify({username:user,password:pass}) });
       const data = await res.json();
-      if (!res.ok) return showError('createError', data.error||'Failed to create user.');
+      if (!res.ok) return showError('createError', data.detail || data.error || 'Failed to create user.');
       const s = document.getElementById('createSuccess');
-      s.textContent = `✓ Account created for "${user}". Share these credentials securely.`;
+      s.textContent = `✓ Account created for "${esc(user)}". Share these credentials securely.`;
       s.classList.add('show');
       document.getElementById('newUser').value='';
       document.getElementById('newPass').value='';
     } catch { showError('createError','Connection error.'); }
     finally { btn.disabled=false; btn.classList.remove('loading'); }
   }
+
+  // ── INIT — restore session on page load ──
+  window.addEventListener('load', () => {
+    if (restoreSession()) {
+      showDashboard();
+    }
+  });
 </script>
 </body>
 </html>

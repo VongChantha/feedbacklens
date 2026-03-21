@@ -646,6 +646,7 @@ textarea:focus {
 <script>
   const API = ''; // Empty = same server (Railway serves both HTML and API)
 
+  // Restore token from sessionStorage (survives page refresh, cleared on tab close)
   const SAMPLES = [
     "The lectures were incredibly engaging and the professor explained complex topics with real clarity. I genuinely enjoyed the interactive sessions and felt supported throughout.",
     "I found this course really disappointing. The assignments were vague, feedback was unhelpful, and lectures felt disorganised. I struggled to understand what was expected.",
@@ -681,9 +682,11 @@ textarea:focus {
     try {
       const res  = await fetch(`${API}/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:user,password:pass}) });
       const data = await res.json();
-      if (!res.ok) return showError('loginError', data.error || 'Login failed.');
+      if (!res.ok) return showError('loginError', data.detail || data.detail || data.error || 'Login failed.');
       if (data.role !== 'student') return showError('loginError', 'This portal is for students only.');
       token = data.token;
+      sessionStorage.setItem('fl_student_token', token);
+      sessionStorage.setItem('fl_student_user', data.username);
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('feedbackScreen').style.display = 'block';
       document.getElementById('userLabel').textContent = data.username;
@@ -704,7 +707,7 @@ textarea:focus {
     try {
       const res  = await fetch(`${API}/submit`, { method:'POST', headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`}, body:JSON.stringify({text}) });
       const data = await res.json();
-      if (!res.ok) return showError('submitError', data.error || 'Submission failed.');
+      if (!res.ok) return showError('submitError', data.detail || data.detail || data.error || 'Submission failed.');
 
       const cls   = data.sentiment;
       const emoji = {positive:'😊',negative:'😟',neutral:'😐',mixed:'🤔'}[cls];
@@ -736,6 +739,8 @@ textarea:focus {
   }
 
   function logout() {
+    sessionStorage.removeItem('fl_student_token');
+    sessionStorage.removeItem('fl_student_user');
     token = null; submitted = false;
     document.getElementById('feedbackScreen').style.display = 'none';
     document.getElementById('loginScreen').style.display = 'block';
@@ -747,6 +752,18 @@ textarea:focus {
     document.getElementById('feedbackForm').style.display = '';
     document.getElementById('doneState').style.display = 'none';
   }
+  // Restore session on page load
+  window.addEventListener('load', () => {
+    const saved = sessionStorage.getItem('fl_student_token');
+    const savedUser = sessionStorage.getItem('fl_student_user');
+    if (saved && savedUser) {
+      token = saved;
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('feedbackScreen').style.display = 'block';
+      document.getElementById('userLabel').textContent = savedUser;
+      document.getElementById('userInitial').textContent = savedUser[0].toUpperCase();
+    }
+  });
 </script>
 </body>
 </html>
